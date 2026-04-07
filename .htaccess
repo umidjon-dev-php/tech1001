@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Skip existing files in the project root (index.php bootstrap)
+    RewriteCond %{REQUEST_FILENAME} -f
+    RewriteRule ^ - [L]
+
+    # Serve static files from public/ if they exist
+    RewriteCond %{DOCUMENT_ROOT}/bot/tech1001/public/$1 -f
+    RewriteRule ^(.+)$ public/$1 [L]
+
+    # Send all other requests to the bootstrap index.php
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
